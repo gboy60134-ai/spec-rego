@@ -1,18 +1,17 @@
-// L054-types: is_array, is_boolean, is_null, is_number, is_object, is_set, is_string, type_name. Its row is in
-// DESIGN.md "Leaves". The seed's stub: everything it registers throws this leaf's not-implemented RegoError; the
-// leaf's pull request replaces it whole.
+// L054-types: is_array, is_boolean, is_null, is_number, is_object, is_set, is_string, type_name. Its row
+// is in DESIGN.md "Leaves".
+//
+// OPA's type builtins (v1/topdown/type.go, type_name.go) never fail: each is_* answers whether the operand
+// is of its type, and type_name answers the operand's type name, core/value.js's typeName().
 
-import { notImplemented } from '../core/errors.js';
 import { defineBuiltin } from '../core/registry.js';
+import { isArray, isBoolean, isNumber, isObject, isSet, isString, typeName } from '../core/value.js';
 
-const LEAF = 'L054-types';
-const stub = () => notImplemented(LEAF);
-
-defineBuiltin('is_array', { fn: stub });
-defineBuiltin('is_boolean', { fn: stub });
-defineBuiltin('is_null', { fn: stub });
-defineBuiltin('is_number', { fn: stub });
-defineBuiltin('is_object', { fn: stub });
-defineBuiltin('is_set', { fn: stub });
-defineBuiltin('is_string', { fn: stub });
-defineBuiltin('type_name', { fn: stub });
+defineBuiltin('is_array', { fn: ([a]) => isArray(a) });
+defineBuiltin('is_boolean', { fn: ([a]) => isBoolean(a) });
+defineBuiltin('is_null', { fn: ([a]) => a === null });
+defineBuiltin('is_number', { fn: ([a]) => isNumber(a) });
+defineBuiltin('is_object', { fn: ([a]) => isObject(a) });
+defineBuiltin('is_set', { fn: ([a]) => isSet(a) });
+defineBuiltin('is_string', { fn: ([a]) => isString(a) });
+defineBuiltin('type_name', { fn: ([a]) => typeName(a) });
